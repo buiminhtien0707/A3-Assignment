@@ -123,6 +123,29 @@ public class University
     protected boolean checkForCycles(Graph graph, Module node, Map<Module, Boolean> visited, Map<Module, Boolean> beingVisited)
     {
     	// TODO
+        // If this node is currently being visited, we have a cycle
+        if (beingVisited.getOrDefault(node, false)) {
+            return true;
+        }
+
+        // If already fully visited, no need to check again
+        if (visited.getOrDefault(node, false)) {
+            return false;
+        }
+
+        // Mark as being visited (on current path)
+        beingVisited.put(node, true);
+
+        // Visit all neighbors
+        for (Module neighbor : graph.getAdj(node)) {
+            if (checkForCycles(graph, neighbor, visited, beingVisited)) {
+                return true;
+            }
+        }
+
+        // Done with this node, mark as fully visited and remove from current path
+        beingVisited.put(node, false);
+        visited.put(node, true);
         return false;
     }
 
