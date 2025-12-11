@@ -196,19 +196,23 @@ public class BinaryTree {
 	 * @param n		The current node in the tree to search from
 	 * @return		A reference to the node that was found or null if not found
 	 */
-	protected Student find(String name, Node n) {
-		int order = name.compareTo(n.getNodeObjectName());
+    protected Student find(String name, Node n) {
+        if (n == null) {
+            return null;
+        }
 
-		if (order == 0) {
-			return n.getNodeObject();
-		} else if (order < 0 && n.hasLeft()) {
-			return find(name, n.left());
-		} else if (order > 0 && n.hasRight()) {
-			return find(name, n.right());
-		}
-		
-		return null;
-	}
+        int order = name.compareTo(n.getNodeObjectName());
+
+        if (order == 0) {
+            return n.getNodeObject();
+        } else if (order < 0 && n.hasLeft()) {
+            return find(name, n.left());
+        } else if (order > 0 && n.hasRight()) {
+            return find(name, n.right());
+        }
+
+        return null;
+    }
 
 	public void printTree() {
 		printTree(root, 0);

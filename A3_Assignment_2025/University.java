@@ -158,9 +158,9 @@ public class University
 	 * @return	The ArrayList 'property' that has been sorted using  sort
 	 */
     public Module searchForModule(String moduleName)
-    {	
-    	this.sortMethod(false, "name"); // sorting before searching
-    	return searchForModule(cohorts, moduleName);
+    {
+        this.cohorts = this.sortMethod(false, "name");
+        return searchForModule(this.cohorts, moduleName);
     }
     
 	/**
@@ -174,22 +174,22 @@ public class University
 	 */
     protected Module searchForModule(ArrayList<Cohort> list, String moduleName)
     {
-		int lb = 0;
-		int ub = list.size();
-        
-        while (lb < ub) {
-			int mid = (lb + ub) / 2;
-			Cohort c = list.get(mid);
-			int cmp = c.getModule().getName().compareTo(moduleName);
-			if (cmp == 0) {
-				return c.getModule();
-			} else if (cmp < 0) {
-				ub = mid - 1;
-			} else {
-				lb = mid + 1;
-			}
-		}
- 
+        int lb = 0;
+        int ub = list.size() - 1;
+
+        while (lb <= ub) {
+            int mid = (lb + ub) / 2;
+            Cohort c = list.get(mid);
+            int cmp = c.getModule().getName().compareTo(moduleName);
+            if (cmp == 0) {
+                return c.getModule();
+            } else if (cmp < 0) {
+                ub = mid - 1;
+            } else {
+                lb = mid + 1;
+            }
+        }
+
         return null;
     }
     
